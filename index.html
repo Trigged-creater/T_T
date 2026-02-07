@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorry Aashima! ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 1s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .name {
+            color: #ff2e63;
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            display: block;
+        }
+        
+        .apology {
+            font-size: 1.8rem;
+            color: #666;
+            margin: 20px 0;
+            line-height: 1.4;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            min-width: 160px;
+        }
+        
+        .yes-btn {
+            background: linear-gradient(to right, #4CAF50, #2E7D32);
+            color: white;
+        }
+        
+        .no-btn {
+            background: linear-gradient(to right, #f44336, #c62828);
+            color: white;
+            position: relative;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .message {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            border-radius: 15px;
+            color: white;
+            animation: popIn 0.5s ease;
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .message h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #ff2e63;
+        }
+        
+        .response {
+            font-size: 1.8rem;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        .khikhi {
+            font-size: 2rem;
+            color: #ff2e63;
+            margin: 15px 0;
+            animation: giggle 0.5s infinite alternate;
+            font-family: 'Comic Sans MS', cursive;
+        }
+        
+        @keyframes giggle {
+            0% { transform: rotate(-3deg); }
+            100% { transform: rotate(3deg); }
+        }
+        
+        .hearts {
+            font-size: 2.5rem;
+            color: #ff2e63;
+            margin-top: 10px;
+            letter-spacing: 10px;
+        }
+        
+        .heart-balloon {
+            position: fixed;
+            font-size: 2.5rem;
+            color: #ff4d6d;
+            z-index: 1;
+            animation: float 20s infinite linear;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            pointer-events: none;
+        }
+        
+        .balloon1 { animation-duration: 25s; animation-delay: 0s; top: 10%; left: 5%; }
+        .balloon2 { animation-duration: 20s; animation-delay: 2s; top: 20%; right: 10%; }
+        .balloon3 { animation-duration: 30s; animation-delay: 4s; bottom: 15%; left: 8%; }
+        .balloon4 { animation-duration: 18s; animation-delay: 6s; bottom: 25%; right: 5%; }
+        .balloon5 { animation-duration: 22s; animation-delay: 8s; top: 35%; left: 15%; }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+        
+        footer {
+            position: fixed;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            z-index: 10;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .name {
+                font-size: 2.5rem;
+            }
+            
+            .apology {
+                font-size: 1.5rem;
+            }
+            
+            .btn {
+                padding: 15px 30px;
+                font-size: 1.5rem;
+                min-width: 140px;
+            }
+            
+            .message h2 {
+                font-size: 1.8rem;
+            }
+            
+            .response {
+                font-size: 1.5rem;
+            }
+            
+            .heart-balloon {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .name {
+                font-size: 2.2rem;
+            }
+            
+            .buttons {
+                gap: 15px;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1.3rem;
+                min-width: 120px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="heart-balloon balloon1"><i class="fas fa-heart"></i></div>
+    <div class="heart-balloon balloon2"><i class="fas fa-heart"></i></div>
+    <div class="heart-balloon balloon3"><i class="fas fa-heart"></i></div>
+    <div class="heart-balloon balloon4"><i class="fas fa-heart"></i></div>
+    <div class="heart-balloon balloon5"><i class="fas fa-heart"></i></div>
+    
+    <div class="container">
+        <h1>Aashima yr,</h1>
+        <span class="name">I'm so sorry! 😔</span>
+        <div class="apology">Will you please forgive me? 🙏</div>
+        
+        <div class="buttons">
+            <button class="btn yes-btn" id="yesBtn">YES! ❤️</button>
+            <button class="btn no-btn" id="noBtn">No</button>
+        </div>
+        
+        <div class="message" id="message">
+            <h2>I knew you'd say yes, cutie! 🥰</h2>
+            <div class="response">Love you! 💕</div>
+            <div class="khikhi">khikhikhi 😄</div>
+            <div class="hearts">
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        Made with <i class="fas fa-heart" style="color:#ff2e63;"></i> for Aashima
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const message = document.getElementById('message');
+            const container = document.querySelector('.container');
+            
+            // Make the "No" button move away
+            noBtn.addEventListener('mouseover', function() {
+                moveNoButton();
+            });
+            
+            noBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                moveNoButton();
+                changeNoButtonText();
+            });
+            
+            function moveNoButton() {
+                const containerRect = container.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+                
+                const maxX = containerRect.width - btnRect.width - 20;
+                const maxY = containerRect.height - btnRect.height - 20;
+                
+                const randomX = Math.max(10, Math.min(Math.floor(Math.random() * maxX), maxX - 10));
+                const randomY = Math.max(10, Math.min(Math.floor(Math.random() * maxY), maxY - 10));
+                
+                noBtn.style.transition = 'all 0.3s ease';
+                noBtn.style.position = 'relative';
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+                noBtn.style.transform = 'translate(' + randomX + 'px, ' + randomY + 'px)';
+            }
+            
+            function changeNoButtonText() {
+                const texts = ["Are you sure?", "Think again!", "Please? 🥺", "I'm really sorry!", "Try YES instead!"];
+                const randomText = texts[Math.floor(Math.random() * texts.length)];
+                noBtn.textContent = randomText;
+                
+                noBtn.style.background = 'linear-gradient(to right, #ff9800, #f57c00)';
+                setTimeout(() => {
+                    noBtn.style.background = 'linear-gradient(to right, #f44336, #c62828)';
+                }, 300);
+            }
+            
+            // When "Yes" is clicked
+            yesBtn.addEventListener('click', function() {
+                yesBtn.style.display = 'none';
+                noBtn.style.display = 'none';
+                
+                message.style.display = 'block';
+                
+                // Add more heart balloons
+                for(let i = 0; i < 8; i++) {
+                    createHeartBalloon();
+                }
+                
+                // Change the title
+                document.querySelector('h1').textContent = "Thank you for forgiving me!";
+                document.querySelector('.name').innerHTML = "You're the best! ❤️";
+                document.querySelector('.apology').textContent = "I'll make it up to you! 🥰";
+                
+                // Celebration effect
+                celebrate();
+            });
+            
+            function createHeartBalloon() {
+                const balloon = document.createElement('div');
+                balloon.className = 'heart-balloon';
+                balloon.innerHTML = '<i class="fas fa-heart"></i>';
+                
+                const randomLeft = Math.random() * 100;
+                const randomDuration = 15 + Math.random() * 20;
+                const randomDelay = Math.random() * 10;
+                
+                balloon.style.left = randomLeft + '%';
+                balloon.style.animationDuration = randomDuration + 's';
+                balloon.style.animationDelay = randomDelay + 's';
+                
+                const randomSize = 1.5 + Math.random() * 2;
+                balloon.style.fontSize = randomSize + 'rem';
+                
+                const colors = ['#ff4d6d', '#ff2e63', '#ff8fa3'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.color = randomColor;
+                
+                document.body.appendChild(balloon);
+                
+                setTimeout(() => {
+                    balloon.remove();
+                }, 30000);
+            }
+            
+            function celebrate() {
+                for(let i = 0; i < 30; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.innerHTML = '<i class="fas fa-heart"></i>';
+                        heart.style.position = 'fixed';
+                        heart.style.color = '#ff2e63';
+                        heart.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+                        heart.style.left = Math.random() * 100 + 'vw';
+                        heart.style.top = '100vh';
+                        heart.style.opacity = '0.8';
+                        heart.style.zIndex = '5';
+                        
+                        document.body.appendChild(heart);
+                        
+                        const animation = heart.animate([
+                            { transform: 'translateY(0) rotate(0deg)', opacity: 0.8 },
+                            { transform: `translateY(-${Math.random() * 100 + 50}vh) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                        ], {
+                            duration: 2000 + Math.random() * 2000,
+                            easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                        });
+                        
+                        animation.onfinish = () => heart.remove();
+                    }, i * 100);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
